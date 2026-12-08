@@ -2,6 +2,8 @@
 layout: page
 title: About
 permalink: /about/
+portrait: /assets/images/dylan.jpg
+portrait_alt: Portrait of Dylan
 ---
 
 # About me

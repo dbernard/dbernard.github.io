@@ -6,6 +6,10 @@ All files in the `_posts` directory are licensed under [CC BY 4.0](https://creat
 
 The font files in `assets/fonts` (Source Serif 4, © Adobe) are licensed under the [SIL Open Font License 1.1](assets/fonts/OFL.txt).
 
+# Portrait photo
+
+`assets/images/dylan.jpg` is © 2026 Sophie Serrano Photography, all rights reserved, and is used with permission. It is not licensed under the MIT License or any other license in this file.
+
 # Other files
 
 Files not explicitly mentioned in previous paragraphs are licensed under MIT License.

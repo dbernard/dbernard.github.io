@@ -328,6 +328,41 @@ a {
   }
 }
 
+/* With the About page's portrait to the left of the intro */
+.intro--portrait {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  max-width: none;
+}
+
+/* The <picture> is transparent to flex layout, so the img stays the flex item
+   and keeps its sizing. <source> is not hidden by default, so without the
+   second rule it becomes an empty flex item and adds a gap. */
+.intro--portrait picture { display: contents; }
+.intro--portrait source { display: none; }
+
+.intro__portrait {
+  flex: 0 0 200px;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.intro--portrait .intro__body {
+  flex: 1;
+  min-width: 0;
+  max-width: 680px;
+}
+
+/* Narrow desktop and tablet widths: a smaller portrait leaves the text room */
+@media (max-width: 800px) {
+  .intro--portrait { gap: 28px; }
+  .intro__portrait { flex-basis: 140px; width: 140px; }
+}
+
 .latest,
 .year {
   display: grid;
@@ -522,6 +557,8 @@ a {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
     border-radius: 4px;
   }
 
@@ -861,6 +898,7 @@ a {
 
 /* ---- Phone ---- */
 
+/* Keep in step with the intro portrait's <source> media in _layouts/home.html */
 @media screen and (max-width: 640px) {
   .shell { padding: 0 20px; }
 
@@ -886,6 +924,10 @@ a {
 
     .intro__more { margin-top: 16px; }
   }
+
+  /* The home portrait is left out on phones; it is on the About page */
+  .intro--portrait { display: block; }
+  .intro__portrait { display: none; }
 
   .latest,
   .year { display: block; }
@@ -971,7 +1013,14 @@ a {
 
   .page--portrait { gap: 28px; }
 
-  .page__portrait { flex: 1 1 100%; }
+  .page__portrait {
+    flex: 1 1 100%;
+
+    img {
+      aspect-ratio: 4 / 3;
+      object-position: 50% 35%;
+    }
+  }
 
   .page__title,
   .page .prose > h1:first-child {

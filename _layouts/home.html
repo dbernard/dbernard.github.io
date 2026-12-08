@@ -4,9 +4,25 @@ layout: default
 
 <div class="home">
 
-  <section class="intro">
-    {{ content }}
-    <p class="intro__more"><a class="go" href="{{ "/about/" | relative_url }}">More about me <span aria-hidden="true">&rarr;</span></a></p>
+  {%- comment -%}
+    The portrait is the About page's (`portrait` in about.md's front matter),
+    so there is one photo to maintain. Without it the intro is text only.
+    The <picture> source's media is the exact complement of main.scss's
+    phone breakpoint (max-width: 640px), so phones never fetch the file.
+    Keep the two in step.
+  {%- endcomment -%}
+  {%- assign about = site.pages | where: "path", "about.md" | first -%}
+  <section class="intro{% if about.portrait %} intro--portrait{% endif %}">
+    {%- if about.portrait -%}
+    <picture>
+      <source media="not all and (max-width: 640px)" srcset="{{ about.portrait | relative_url }}">
+      <img class="intro__portrait" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{ about.portrait_alt | default: "" | escape }}" width="200" height="250" decoding="async">
+    </picture>
+    {%- endif -%}
+    <div class="intro__body">
+      {{ content }}
+      <p class="intro__more"><a class="go" href="{{ "/about/" | relative_url }}">More about me <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
   </section>
 
   {%- assign latest = site.posts.first -%}
