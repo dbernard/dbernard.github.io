@@ -1,0 +1,19 @@
+<header class="masthead">
+  <div class="shell">
+    <div class="masthead__row">
+      <a class="masthead__title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+
+      {%- assign default_paths = site.pages | map: "path" -%}
+      {%- assign page_paths = site.header_pages | default: default_paths -%}
+      <nav class="masthead__nav" aria-label="Primary">
+        {%- for path in page_paths -%}
+          {%- assign my_page = site.pages | where: "path", path | first -%}
+          {%- if my_page.title -%}
+          <a href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    </div>
+    <div class="masthead__rule"><span class="spark" aria-hidden="true"></span></div>
+  </div>
+</header>

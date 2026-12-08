@@ -30,6 +30,14 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 # twitter_username: jekyllrb
 github_username: dbernard
 
+# Pages shown in the header and footer nav, in order. Set explicitly because
+# GitHub Pages' jekyll-titles-from-headings gives index.md a title from its h1,
+# which would otherwise add the home page to the nav.
+header_pages:
+  - about.md
+  - astrophotography.md
+  - other-writing.md
+
 # Build settings
 theme: minima
 # remote_theme: pages-themes/tactile@v0.2.0

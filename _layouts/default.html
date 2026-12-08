@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {%- include head.html -%}
+
+  {%- comment -%}
+    Astrophotography pages keep minima's own header and footer and their
+    separate night-sky styles (see DESIGN.md, Scope). Everything else gets
+    the site theme, scoped under body.theme-pnw in assets/main.scss.
+  {%- endcomment -%}
+  {%- if page.collection == "astrophotography" or page.layout == "astrophotography" or page.layout == "astrophotography-page" -%}
+
+  <body>
+
+    {%- include header.html -%}
+
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        {{ content }}
+      </div>
+    </main>
+
+    {%- include footer.html -%}
+
+  </body>
+
+  {%- else -%}
+
+  <body class="theme-pnw">
+
+    {%- include site-header.html -%}
+
+    <main class="content" aria-label="Content">
+      <div class="shell">
+        {{ content }}
+      </div>
+    </main>
+
+    {%- include site-footer.html -%}
+
+  </body>
+
+  {%- endif -%}
+
+</html>

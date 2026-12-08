@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- comment -%}
+  Posts scaffolded by bin/new-post open with an h1 repeating the title.
+  The layout prints the title itself, so a leading h1 is dropped here.
+{%- endcomment -%}
+{%- assign body = content | strip -%}
+{%- assign opening = body | slice: 0, 3 -%}
+{%- if opening == "<h1" -%}
+  {%- assign heading = body | split: "</h1>" | first -%}
+  {%- assign body = body | remove_first: heading | remove_first: "</h1>" -%}
+{%- endif -%}
+
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post__header">
+    <p class="meta">
+      <span class="dt-published" itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
+        {%- include post-meta.html post=page format="%b %-d, %Y" -%}
+      </span>
+    </p>
+    <h1 class="post__title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- if page.subtitle -%}
+    <p class="post__subtitle">{{ page.subtitle | escape }}</p>
+    {%- endif -%}
+  </header>
+
+  <div class="prose e-content" itemprop="articleBody">
+    {{ body }}
+  </div>
+
+  <div class="endmark" aria-hidden="true"><span></span><span></span><span class="spark"></span></div>
+
+  {%- if page.previous or page.next -%}
+  <nav class="pager" aria-label="More posts">
+    {%- if page.previous -%}
+    <a class="pager__link pager__link--older" href="{{ page.previous.url | relative_url }}">
+      <span class="meta">&larr; Older</span>
+      <span class="pager__title">{{ page.previous.title | escape }}</span>
+    </a>
+    {%- endif -%}
+    {%- if page.next -%}
+    <a class="pager__link pager__link--newer" href="{{ page.next.url | relative_url }}">
+      <span class="meta">Newer &rarr;</span>
+      <span class="pager__title">{{ page.next.title | escape }}</span>
+    </a>
+    {%- endif -%}
+  </nav>
+  {%- endif -%}
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>

@@ -19,3 +19,7 @@ lead role.
 This site is a way for me to ["rubber duck"](https://en.wikipedia.org/wiki/Rubber_duck_debugging)
 my own process and experiences as I continue to learn and grow, and as a vector
 for sharing my experiences with other current and prospective Staff Engineers.
+
+## Get in touch
+
+{% include contact.html %}

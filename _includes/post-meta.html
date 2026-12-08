@@ -1,0 +1,4 @@
+<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: include.format }}</time>
+{%- for category in include.post.categories -%}
+  {{ " " }}&middot; <span class="meta__cat">{{ category | escape }}</span>
+{%- endfor -%}

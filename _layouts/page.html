@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- comment -%}
+  Optional front matter: portrait (image path), portrait_alt, portrait_caption.
+  If the page's own content opens with an h1, the page title is not repeated.
+{%- endcomment -%}
+{%- assign opening = content | strip | slice: 0, 3 -%}
+
+<article class="page{% if page.portrait %} page--portrait{% endif %}">
+
+  {%- if page.portrait -%}
+  <figure class="page__portrait">
+    <img src="{{ page.portrait | relative_url }}" alt="{{ page.portrait_alt | default: "" | escape }}">
+    {%- if page.portrait_caption -%}
+    <figcaption class="meta">{{ page.portrait_caption | escape }}</figcaption>
+    {%- endif -%}
+  </figure>
+  {%- endif -%}
+
+  <div class="page__body">
+    {%- unless opening == "<h1" -%}
+    <h1 class="page__title">{{ page.title | escape }}</h1>
+    {%- endunless -%}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+
+</article>

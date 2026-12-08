@@ -1,0 +1,46 @@
+<footer class="colophon">
+  <svg class="treeline" aria-hidden="true" width="100%" height="36" focusable="false">
+    <defs>
+      <pattern id="treeline-pattern" width="160" height="36" patternUnits="userSpaceOnUse">
+        <path d="M0 36V28L10 10L20 28L26 20L34 30L44 6L54 30L60 24L68 32L80 14L92 32L98 22L106 30L118 2L130 30L136 22L144 30L152 16L160 28V36Z"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="36" fill="url(#treeline-pattern)"/>
+  </svg>
+  <div class="colophon__body">
+    <div class="shell">
+      <div class="colophon__cols">
+        <div class="colophon__about">
+          <p class="colophon__title">{{ site.title | escape }}</p>
+          <p class="colophon__blurb">{{ site.description | escape }}</p>
+        </div>
+
+        {%- assign default_paths = site.pages | map: "path" -%}
+        {%- assign page_paths = site.header_pages | default: default_paths -%}
+        <nav class="colophon__links" aria-label="Footer">
+          {%- for path in page_paths -%}
+            {%- assign my_page = site.pages | where: "path", path | first -%}
+            {%- if my_page.title -%}
+            <a href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+
+        <div class="colophon__links">
+          {%- if site.email -%}
+          <a class="u-email" href="mailto:{{ site.email }}"><span class="only-wide">{{ site.email }}</span><span class="only-narrow">Email</span></a>
+          {%- endif -%}
+          {%- if site.github_username -%}
+          <a href="https://github.com/{{ site.github_username | cgi_escape }}"><span class="only-wide">GitHub: {{ site.github_username | escape }}</span><span class="only-narrow">GitHub</span></a>
+          {%- endif -%}
+          <a href="{{ "/feed.xml" | relative_url }}"><span class="only-wide">Subscribe via RSS</span><span class="only-narrow">RSS</span></a>
+        </div>
+      </div>
+
+      <div class="colophon__close">
+        <span>&copy; {{ site.time | date: "%Y" }} Dylan Bernard</span>
+        <span class="colophon__place">Seattle, WA <span class="spark spark--copper" aria-hidden="true"></span></span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,74 @@
+---
+layout: default
+---
+
+<div class="home">
+
+  <section class="intro">
+    {{ content }}
+    <p class="intro__more"><a class="go" href="{{ "/about/" | relative_url }}">More about me <span aria-hidden="true">&rarr;</span></a></p>
+  </section>
+
+  {%- assign latest = site.posts.first -%}
+  {%- if latest -%}
+  {%- comment -%}
+    Excerpt: the first paragraph of the post. Posts scaffolded by bin/new-post
+    open with an h1 repeating the title, so that is skipped first.
+  {%- endcomment -%}
+  {%- assign body = latest.content | strip -%}
+  {%- assign opening = body | slice: 0, 3 -%}
+  {%- if opening == "<h1" -%}
+    {%- assign heading = body | split: "</h1>" | first -%}
+    {%- assign body = body | remove_first: heading | remove_first: "</h1>" -%}
+  {%- endif -%}
+  {%- assign excerpt = body | split: "</p>" | first | strip_html | strip | truncatewords: 45 -%}
+
+  <section class="latest" aria-label="Latest post">
+    <p class="label">Latest</p>
+    <div class="latest__body">
+      <p class="meta">{%- include post-meta.html post=latest format="%b %-d, %Y" -%}</p>
+      <h2 class="latest__title"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
+      {%- if excerpt != "" -%}
+      <p class="latest__excerpt">{{ excerpt }}</p>
+      {%- endif -%}
+      <p class="latest__more"><a class="go" href="{{ latest.url | relative_url }}">Read the post <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if site.posts.size > 1 -%}
+  <section class="writing" aria-labelledby="writing">
+    <h2 id="writing" class="writing__heading">Writing</h2>
+
+    {%- assign current_year = "" -%}
+    {%- for post in site.posts offset: 1 -%}
+      {%- assign year = post.date | date: "%Y" -%}
+      {%- if year != current_year -%}
+        {%- unless forloop.first -%}
+      </ol>
+    </div>
+        {%- endunless -%}
+        {%- assign current_year = year -%}
+    <div class="year">
+      <h3 class="label">{{ year }}</h3>
+      <ol class="rows">
+      {%- endif -%}
+        <li>
+          <a class="row" href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date_to_xmlschema }}" class="meta row__date">{{ post.date | date: "%b %-d" }}</time>
+            <span class="row__title">{{ post.title | escape }}</span>
+            <span class="meta row__cat">
+              {%- for category in post.categories -%}
+                {%- unless forloop.first %} &middot; {% endunless -%}
+                <span class="meta__cat">{{ category | escape }}</span>
+              {%- endfor -%}
+            </span>
+          </a>
+        </li>
+    {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+  {%- endif -%}
+
+</div>
