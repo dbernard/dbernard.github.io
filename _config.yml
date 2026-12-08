@@ -52,21 +52,24 @@ defaults:
       layout: "astrophotography"
 
 # Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# NOTE: this site builds with Jekyll 3.x (github-pages gem), where setting
+# `exclude:` REPLACES Jekyll's default exclude list rather than extending it,
+# so the defaults are re-listed here alongside repo-only files.
+exclude:
+  # Jekyll defaults
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  # Repo tooling
+  - bin/
+  # Agent context (not site content)
+  - AGENTS.md
+  - CLAUDE.md
+  - DESIGN.md
