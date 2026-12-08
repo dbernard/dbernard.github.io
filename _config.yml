@@ -39,11 +39,15 @@ header_pages:
   - other-writing.md
 
 # Build settings
-theme: minima
-# remote_theme: pages-themes/tactile@v0.2.0
+# No theme: the layouts, includes and styles are all in this repo. Set to null
+# rather than removed, because the github-pages gem falls back to
+# jekyll-theme-primer when `theme` is absent.
+theme: null
+# jekyll-seo-tag ({% seo %} in _includes/head.html) is listed explicitly: it
+# used to load only as a dependency of the minima theme.
 plugins:
   - jekyll-feed
-  - jekyll-remote-theme
+  - jekyll-seo-tag
 
 # Collections
 collections:

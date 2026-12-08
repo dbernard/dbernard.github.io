@@ -4,7 +4,7 @@
 
 - Applies to every page. The astrophotography pages (`_astrophotography/`, `astrophotography.md`) use the **night theme**, a dark variant described under Astrophotography at the end of this document. Everything else here applies to them too, except where that section says otherwise.
 - **No dark mode.** Apart from the night theme on astrophotography pages, the site is light only. Do not add a site-wide dark mode, a theme toggle, or `prefers-color-scheme` styles.
-- Spacing and layout beyond the Typography section are not specified here. Keep the `minima` defaults unless asked to change them.
+- Spacing and layout beyond the Typography section are not specified here. Keep the spacing and layout already established in `assets/main.scss` unless asked to change them.
 
 ## Intent
 
@@ -85,7 +85,7 @@ Components use semantic tokens. Do not hardcode hex values or palette variables 
 }
 ```
 
-**Implementing on `minima`.** Styles live in `assets/main.scss`. `minima` 2.5 feeds its Sass variables (`$text-color`, `$background-color`, `$brand-color`, `$grey-color`) through `darken()`/`lighten()`, so they cannot be set to `var(...)` (the build breaks), so the variables stay at minima's defaults. Instead, the site theme is scoped under `body.theme-pnw` and overrides every minima rule it needs (including the off-palette shades minima derives for visited links, code blocks, and table rows) using the tokens.
+**Implementing.** The site uses no Jekyll theme (`theme: null` in `_config.yml`); every layout, include, and style is in the repository. Styles live in `assets/main.scss`: a small base that clears browser defaults (margins, the sticky-footer column, image sizing) and sets no colors, then the site theme scoped under `body.theme-pnw`, then the night theme. Components use the tokens directly; there is no Sass color math.
 
 ## Typography
 
@@ -102,7 +102,7 @@ A serif carries the reading. A system sans is used for small interface text. Do 
 **Scale and rhythm.**
 
 - Body text: 19px (`1.1875rem`), line height 1.6–1.65, in Charcoal.
-- Reading measure: post bodies at most about 680px wide, or roughly 65–70 characters per line. This is narrower than `minima`'s 800px content width.
+- Reading measure: post bodies at most about 680px wide, or roughly 65–70 characters per line. Wider pieces (the home page, the gallery) use the 1080px page shell.
 - Headings: weight 600 (never 700+), Forest, slight negative letter-spacing at display sizes, `text-wrap: balance`. Use a sizing ratio of about 1.25 between levels, for example page title 48–52px, h2 30px, h3 24px.
 - Interface text: system sans at 14–15px, never below 13px. Dates and other metadata use Moss.
 - Italic serif is for emphasis, subtitles, and pull quotes. Do not use all caps or letter-spaced capital labels.

@@ -1,13 +1,40 @@
 ---
 ---
 
-// minima's Sass variables ($text-color, $background-color, $brand-color,
-// $grey-color) are left at their defaults: they run through darken()/lighten()
-// and cannot take var(...) values (see DESIGN.md). The site theme below
-// overrides every minima rule it needs to, scoped to body.theme-pnw, using
-// the tokens. The night theme at the end re-maps those tokens.
+// The site's only stylesheet: no Jekyll theme is used (theme: null in
+// _config.yml). A small base comes first, then the site theme, scoped to
+// body.theme-pnw, then the night theme, which re-maps the tokens. See DESIGN.md.
 
-@import "minima";
+/* ==========================================================================
+   Base: element defaults the theme builds on. Only what the layouts need;
+   no colours here (those come from the tokens in the theme below).
+   ========================================================================== */
+
+/* Clear the browser's default margins and padding; the theme sets its own */
+body, h1, h2, h3, h4, h5, h6,
+p, blockquote, pre, hr,
+dl, dd, ol, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+/* A column that pushes the footer to the bottom on short pages
+   (.content in the theme takes the spare height) */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-kerning: normal;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+figure > img { display: block; }
 
 /* Source Serif 4, self-hosted (see DESIGN.md, Typography): variable opsz and
    wght 400–700, Latin subset. SIL OFL 1.1, see assets/fonts/OFL.txt. Paths
@@ -103,7 +130,7 @@ body.theme-pnw {
 
 .theme-pnw {
 
-  /* ---- Base elements (these also reset minima's defaults) ---- */
+  /* ---- Base elements ---- */
 
   h1, h2, h3, h4, h5, h6 {
     margin: 0;

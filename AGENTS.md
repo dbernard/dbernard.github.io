@@ -6,8 +6,10 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 
 - Serve locally: `bundle exec jekyll serve` (restart after editing `_config.yml`; it is not hot-reloaded).
 - Build only: `bundle exec jekyll build`
-- Deployed by GitHub Pages on push to `main`, using the `github-pages` gem: **Jekyll 3.x**, theme `minima` 2.5.
+- Deployed by GitHub Pages on push to `main`, using the `github-pages` gem: **Jekyll 3.x**, with no theme (`theme: null`).
   - Only GitHub Pages–whitelisted plugins work. Do not add plugins or Jekyll 4 features.
+  - Keep `theme: null` in `_config.yml`: if the key is removed, the `github-pages` gem falls back to `jekyll-theme-primer`.
+  - Plugins the site uses must be listed in `plugins:` (`jekyll-feed`, `jekyll-seo-tag`); no theme pulls them in.
   - In `_config.yml`, `exclude:` replaces Jekyll's default exclude list (Jekyll 3 behavior). Keep the defaults listed when editing it.
 
 ## Repository Layout
@@ -16,9 +18,9 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 |---|---|
 | `_posts/` | Blog posts (`YYYY-MM-DD-slug.md`). |
 | `_astrophotography/` | Astrophotography collection; output at `/astrophotography/:title/`, default layout `astrophotography`. |
-| `_layouts/`, `_includes/` | Overrides/additions on top of the `minima` theme. |
+| `_layouts/`, `_includes/` | All of the site's templates (there is no theme to fall back on). |
 | `_data/astro_gear.yml` | Gear lists, referenced by an entry's `gear:` key and rendered by `_includes/astro_gear.html`. |
-| `assets/main.scss` | Site styles (imports `minima`, then overrides). |
+| `assets/main.scss` | The site's only stylesheet: a small base (element defaults), then the site and night themes. |
 | `assets/images/` | Post and astrophotography images. |
 | `assets/fonts/` | Self-hosted Source Serif 4 (`.woff2`) and its OFL license. |
 | `*.md` at root | Site pages (`index.md`, `about.md`, `astrophotography.md`, `other-writing.md`). The header and footer nav list the pages in `header_pages` (`_config.yml`); add new nav pages there. |
