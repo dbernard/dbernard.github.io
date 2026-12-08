@@ -4,7 +4,7 @@
 
 - Applies to every page **except astrophotography** (`_astrophotography/`, `astrophotography.md`, and anything styled under `body.astrophotography`). Those pages have their own separate design. Do not apply this palette to them and do not "fix" their blue night-sky theme to match this document.
 - **Light theme only.** The site has no dark mode. Do not add one, a theme toggle, or `prefers-color-scheme` styles.
-- Typography, spacing, and layout are not specified here. Keep the `minima` defaults unless asked to change them. Do not add web fonts on your own initiative.
+- Spacing and layout beyond the Typography section are not specified here. Keep the `minima` defaults unless asked to change them.
 
 ## Intent
 
@@ -86,6 +86,26 @@ Components use semantic tokens. Do not hardcode hex values or palette variables 
 ```
 
 **Implementing on `minima`.** Styles live in `assets/main.scss`. `minima` 2.5 feeds its Sass variables (`$text-color`, `$background-color`, `$brand-color`, `$grey-color`) through `darken()`/`lighten()`, so those must be set to literal palette hex values before `@import "minima"`. Setting them to `var(...)` breaks the build. Those functions also generate off-palette shades (for example visited links, code blocks, and table rows). Override the affected rules with tokens instead of accepting the derived colors.
+
+## Typography
+
+A serif carries the reading. A system sans is used for small interface text. Do not add other typefaces without explicit approval.
+
+| Role | Family | Stack |
+|---|---|---|
+| Body text, headings, site title | Source Serif 4 (variable, with `opsz`) | `"Source Serif 4", Charter, Georgia, serif` |
+| Navigation, dates, categories, buttons, labels, captions, tables | System sans | `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif` |
+| Code | System monospace | `ui-monospace, "SF Mono", Menlo, Consolas, monospace` |
+
+**Loading.** Self-host Source Serif 4 as `.woff2` under `assets/fonts/`. Use the Latin subset, a weight range of 400–700 in roman and italic, and `font-display: swap`. Do not load it from Google Fonts or another CDN, because self-hosting keeps visitors' IP addresses from going to a third party. Keep `font-optical-sizing: auto` so that headings use the display cuts of the font.
+
+**Scale and rhythm.**
+
+- Body text: 19px (`1.1875rem`), line height 1.6–1.65, in Charcoal.
+- Reading measure: post bodies at most about 680px wide, or roughly 65–70 characters per line. This is narrower than `minima`'s 800px content width.
+- Headings: weight 600 (never 700+), Forest, slight negative letter-spacing at display sizes, `text-wrap: balance`. Use a sizing ratio of about 1.25 between levels, for example page title 48–52px, h2 30px, h3 24px.
+- Interface text: system sans at 14–15px, never below 13px. Dates and other metadata use Moss.
+- Italic serif is for emphasis, subtitles, and pull quotes. Do not use all caps or letter-spaced capital labels.
 
 ## Accessibility
 
