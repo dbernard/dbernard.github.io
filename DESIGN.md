@@ -85,7 +85,7 @@ Components use semantic tokens. Do not hardcode hex values or palette variables 
 }
 ```
 
-**Implementing on `minima`.** Styles live in `assets/main.scss`. `minima` 2.5 feeds its Sass variables (`$text-color`, `$background-color`, `$brand-color`, `$grey-color`) through `darken()`/`lighten()`, so those must be set to literal palette hex values before `@import "minima"`. Setting them to `var(...)` breaks the build. Those functions also generate off-palette shades (for example visited links, code blocks, and table rows). Override the affected rules with tokens instead of accepting the derived colors.
+**Implementing on `minima`.** Styles live in `assets/main.scss`. `minima` 2.5 feeds its Sass variables (`$text-color`, `$background-color`, `$brand-color`, `$grey-color`) through `darken()`/`lighten()`, so they cannot be set to `var(...)` (the build breaks), and setting them to palette hex values would also recolour the astrophotography pages. Those pages keep their own night-sky theme and are out of scope, so the variables stay at minima's defaults. Instead, the site theme is scoped under `body.theme-pnw` and overrides every minima rule it needs (including the off-palette shades minima derives for visited links, code blocks, and table rows) using the tokens.
 
 ## Typography
 

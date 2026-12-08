@@ -16,9 +16,7 @@ layout: default
 
   <header class="post__header">
     <p class="meta">
-      <span class="dt-published" itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
-        {%- include post-meta.html post=page format="%b %-d, %Y" -%}
-      </span>
+      {%- include post-meta.html post=page format="%b %-d, %Y" microdata=true -%}
     </p>
     <h1 class="post__title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
     {%- if page.subtitle -%}

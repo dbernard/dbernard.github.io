@@ -12,7 +12,7 @@ layout: default
   {%- assign latest = site.posts.first -%}
   {%- if latest -%}
   {%- comment -%}
-    Excerpt: the first paragraph of the post. Posts scaffolded by bin/new-post
+    Excerpt: the text up to the first closing </p>. Posts scaffolded by bin/new-post
     open with an h1 repeating the title, so that is skipped first.
   {%- endcomment -%}
   {%- assign body = latest.content | strip -%}

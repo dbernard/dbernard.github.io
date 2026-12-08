@@ -805,6 +805,7 @@ body.theme-pnw {
 
       &:visited { color: var(--color-inverse-link); }
       &:hover { color: var(--color-inverse-link-hover); }
+      &:focus-visible { outline-color: var(--color-inverse-link); }
     }
   }
 

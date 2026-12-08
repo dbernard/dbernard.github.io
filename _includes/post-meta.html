@@ -1,4 +1,9 @@
-<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: include.format }}</time>
+{%- comment -%}
+  Date and categories for a post. Params: post (the post), format (a date
+  format string), microdata (pass true only inside the h-entry/BlogPosting
+  article in _layouts/post.html; adds dt-published and datePublished).
+{%- endcomment -%}
+<time{% if include.microdata %} class="dt-published" itemprop="datePublished"{% endif %} datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: include.format }}</time>
 {%- for category in include.post.categories -%}
   {{ " " }}&middot; <span class="meta__cat">{{ category | escape }}</span>
 {%- endfor -%}
