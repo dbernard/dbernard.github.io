@@ -2,10 +2,10 @@
 ---
 
 // minima's Sass variables ($text-color, $background-color, $brand-color,
-// $grey-color) are deliberately left at their defaults. Setting them to the
-// palette also recolours the astrophotography pages, which are out of scope
-// (see DESIGN.md). The site theme below overrides every minima rule it needs
-// to, scoped to body.theme-pnw, using the tokens.
+// $grey-color) are left at their defaults: they run through darken()/lighten()
+// and cannot take var(...) values (see DESIGN.md). The site theme below
+// overrides every minima rule it needs to, scoped to body.theme-pnw, using
+// the tokens. The night theme at the end re-maps those tokens.
 
 @import "minima";
 
@@ -32,9 +32,9 @@
 
 /* ==========================================================================
    Site theme (see DESIGN.md)
-   Applies to every page except astrophotography. _layouts/default.html puts
-   class="theme-pnw" on <body> for those pages, and everything below is
-   scoped to it, so the astrophotography styles further down are untouched.
+   _layouts/default.html puts class="theme-pnw" on <body> and everything
+   below is scoped to it. Astrophotography pages add "theme-night", defined
+   at the end of this file, which re-maps the tokens to the night palette.
    ========================================================================== */
 
 :root {
@@ -1063,228 +1063,365 @@ body.theme-pnw {
   }
 }
 
-/* Astrophotography Dark Theme - Night Sky Inspired */
-/* Applied to astrophotography collection pages and posts */
+/* ==========================================================================
+   Night theme: astrophotography (see DESIGN.md, Astrophotography)
+   _layouts/default.html adds class="theme-night" next to "theme-pnw" on
+   astrophotography pages. The same components are used; the tokens are
+   re-mapped to the night palette, and the gallery and photo layouts follow.
+   ========================================================================== */
 
-body.astrophotography {
-  /* Deep twilight blue background - evokes the night sky */
-  background-color: #0d1b2a;
-  color: #e0e1dd;
-
-  /* Wrapper styling */
-  .wrapper {
-    background-color: #0d1b2a;
-  }
-
-  /* Header styling */
-  .site-header {
-    background-color: #1b263b;
-    border-bottom: 1px solid #415a77;
-
-    .site-title,
-    .site-title:visited {
-      color: #e0e1dd;
-    }
-
-    .site-nav .page-link {
-      color: #e0e1dd;
-
-      &:hover {
-        color: #64b5f6;
-        text-decoration: none;
-      }
-    }
-  }
-
-  /* Main content */
-  .page-content {
-    background-color: #0d1b2a;
-  }
-
-  /* Headings */
-  h1, h2, h3, h4, h5, h6 {
-    color: #f8f9fa;
-  }
-
-  /* Links - celestial blue */
-  a {
-    color: #64b5f6;
-
-    &:visited {
-      color: #90caf9;
-    }
-
-    &:hover {
-      color: #bbdefb;
-      text-decoration: underline;
-    }
-  }
-
-  /* Post meta information */
-  .post-meta {
-    color: #8d99ae;
-  }
-
-  /* Post title on listing page */
-  .post-list-heading {
-    color: #f8f9fa;
-  }
-
-  /* Article excerpts */
-  article p {
-    color: #e0e1dd;
-  }
-
-  /* Blockquotes - subtle purple accent */
-  blockquote {
-    color: #b8b8d4;
-    border-left-color: #5a4a7f;
-  }
-
-  /* Code blocks - darker with blue tint */
-  pre, code {
-    background-color: #1b263b;
-    border-color: #415a77;
-    color: #c9d1d9;
-  }
-
-  /* Footer */
-  .site-footer {
-    background-color: #1b263b;
-    border-top: 1px solid #415a77;
-    color: #8d99ae;
-
-    .footer-heading {
-      color: #e0e1dd;
-    }
-
-    a {
-      color: #64b5f6;
-
-      &:visited {
-        color: #90caf9;
-      }
-    }
-  }
-
-  /* Horizontal rules */
-  hr {
-    border-color: #415a77;
-  }
-
-  /* Gear list at bottom of astrophotography posts */
-  .astro-gear-section {
-    margin-top: 40px;
-
-    .astro-gear-heading {
-      font-size: 1.2rem;
-    }
-
-    .astro-gear-list {
-      list-style: none;
-      margin-left: 0;
-    }
-
-    .astro-gear-item {
-      display: flex;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid #1b263b;
-      align-items: baseline;
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-
-    .astro-gear-category {
-      color: #8d99ae;
-      font-size: 0.85rem;
-      min-width: 110px;
-      flex-shrink: 0;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    @media screen and (max-width: 600px) {
-      .astro-gear-item {
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .astro-gear-category {
-        min-width: unset;
-      }
-    }
-  }
-
-  /* Astrophotography post list with thumbnails */
-  .astro-post-list {
-    list-style: none;
-    margin-left: 0;
-
-    .astro-post-item {
-      display: flex;
-      gap: 20px;
-      margin-bottom: 40px;
-      padding-bottom: 30px;
-      border-bottom: 1px solid #415a77;
-
-      &:last-child {
-        border-bottom: none;
-      }
-
-      /* Thumbnail styling */
-      .astro-post-thumbnail {
-        flex-shrink: 0;
-        width: 250px;
-
-        img {
-          width: 100%;
-          height: auto;
-          border-radius: 4px;
-          border: 1px solid #415a77;
-          transition: transform 0.2s ease, border-color 0.2s ease;
-
-          &:hover {
-            transform: scale(1.02);
-            border-color: #64b5f6;
-          }
-        }
-      }
-
-      /* Content area */
-      .astro-post-content {
-        flex: 1;
-        min-width: 0; /* Prevents flex item from overflowing */
-
-        h3 {
-          margin-top: 0;
-          margin-bottom: 10px;
-        }
-
-        .post-meta {
-          display: block;
-          margin-bottom: 8px;
-        }
-
-        p {
-          color: #e0e1dd;
-          margin-bottom: 0;
-        }
-      }
-
-      /* Mobile responsive */
-      @media screen and (max-width: 600px) {
-        flex-direction: column;
-
-        .astro-post-thumbnail {
-          width: 100%;
-        }
-      }
-    }
-  }
+:root {
+  /* Night palette: used only by the night theme */
+  --palette-night:  #0E1417;
+  --palette-dusk:   #161F23;
+  --palette-ridge:  #27343A;
+  --palette-shadow: #070B0C;
 }
 
-/* Ensure the body gets the astrophotography class for collection pages */
-/* This is handled by Jekyll's automatic page classes based on URL */
+@keyframes night-glow { 50% { box-shadow: 0 0 0 8px var(--color-accent-subtle); } }
+
+body.theme-night {
+  color-scheme: dark;
+
+  --color-background:    var(--palette-night);
+  --color-surface:       var(--palette-dusk);
+  --color-text:          var(--palette-stone);
+  --color-text-muted:    var(--palette-fern);
+  --color-heading:       var(--palette-limestone);
+  --color-brand:         var(--palette-limestone);
+  --color-accent:        var(--palette-ember);
+  --color-accent-subtle: var(--palette-iron);
+  --color-border:        var(--palette-ridge);
+  --color-link:          var(--palette-copper);
+  --color-link-hover:    var(--palette-clay);
+  --color-focus:         var(--palette-copper);
+  --color-button:        var(--palette-limestone);
+  --color-button-hover:  var(--palette-mist);
+  --color-button-text:   var(--palette-night);
+  --color-decoration:    var(--palette-ridge);
+
+  /* The footer: the treeline in silhouette */
+  --color-inverse-background: var(--palette-shadow);
+  --color-inverse-text:       var(--palette-limestone);
+  --color-inverse-text-muted: var(--palette-stone);
+  --color-inverse-link:       var(--palette-copper);
+  --color-inverse-link-hover: var(--palette-clay);
+}
+
+.theme-night {
+
+  .content { padding-top: 56px; }
+
+  /* ---- Gallery ---- */
+
+  .gallery__intro {
+    max-width: 680px;
+
+    p {
+      margin-top: 10px;
+      font-style: italic;
+      color: var(--color-text-muted);
+    }
+  }
+
+  .gallery__title { font-size: 30px; }
+
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    margin-top: 48px;
+  }
+
+  /* Photos in the gallery are cropped square, whatever their own shape */
+  .shot,
+  .card {
+    display: block;
+    background: none;
+
+    &:hover { animation: none; }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--color-surface);
+    }
+  }
+
+  .feature .meta { margin-top: 14px; }
+
+  .feature__title {
+    margin-top: 10px;
+    font-size: 38px;
+
+    a {
+      color: var(--color-heading);
+      background: none;
+
+      &:visited { color: var(--color-heading); }
+
+      &:hover {
+        color: var(--color-button-hover);
+        animation: none;
+      }
+    }
+  }
+
+  .feature__excerpt,
+  .feature__more { margin-top: 14px; }
+
+  .earlier { margin-top: 88px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    color: var(--color-heading);
+
+    &:visited { color: var(--color-heading); }
+    &:hover { color: var(--color-button-hover); }
+
+    .meta {
+      display: block;
+      margin-top: 16px;
+    }
+  }
+
+  .card__title {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: transform 0.25s;
+  }
+
+  .card:hover .card__title { transform: translateX(6px); }
+
+  /* ---- One photo ---- */
+
+  .photo {
+    max-width: 720px;
+    margin: 0 auto;
+
+    a {
+      display: block;
+      background: none;
+
+      &:hover { animation: none; }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      background: var(--color-surface);
+    }
+
+    figcaption {
+      margin-top: 14px;
+      text-align: center;
+    }
+  }
+
+  .entry__body {
+    max-width: 680px;
+    margin: 56px auto 0;
+  }
+
+  .entry__title {
+    margin-top: 14px;
+    font-size: 44px;
+  }
+
+  .entry .prose { margin-top: 32px; }
+
+  .gear {
+    margin-top: 56px;
+
+    .contact {
+      margin-bottom: 0;
+
+      dt { flex-basis: 120px; }
+    }
+  }
+
+  .gear__heading { font-size: 30px; }
+
+  .pager__link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .pager__link--newer { justify-content: flex-end; }
+
+  .pager__thumb {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 2px;
+    background: var(--color-surface);
+  }
+
+  .pager .meta { display: block; }
+
+  /* ---- Footer: a few stars above the treeline, an ember below ---- */
+
+  .colophon { margin-top: 72px; }
+
+  .stars {
+    position: relative;
+    height: 96px;
+
+    span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--color-heading);
+    }
+
+    span:nth-child(1) { left: 6%;  top: 40px; }
+    span:nth-child(2) { left: 14%; top: 12px; width: 3px; height: 3px; }
+    span:nth-child(3) { left: 27%; top: 58px; }
+    span:nth-child(4) { left: 39%; top: 22px; }
+    span:nth-child(5) { left: 52%; top: 66px; width: 3px; height: 3px; }
+    span:nth-child(6) { left: 63%; top: 30px; }
+    span:nth-child(7) { left: 74%; top: 54px; }
+    span:nth-child(8) { left: 86%; top: 16px; }
+    span:nth-child(9) { left: 94%; top: 62px; }
+  }
+
+  .colophon__close { border-top-color: var(--color-border); }
+
+  /* Deliberately Ember (not copper) on night pages; the class name is shared with the PNW rule. */
+  .spark--copper {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-subtle);
+    animation-name: night-glow;
+  }
+
+  /* ---- Tablet: stack the featured photo above its text ---- */
+
+  @media screen and (max-width: 960px) {
+    .feature { display: block; }
+
+    .shot {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .feature__body { margin-top: 24px; }
+  }
+
+  /* ---- Phone ---- */
+
+  @media screen and (max-width: 640px) {
+    .content { padding-top: 32px; }
+
+    .gallery__title { font-size: 26px; }
+
+    .feature {
+      display: block;
+      margin-top: 28px;
+    }
+
+    /* Photos run edge to edge */
+    .shot img,
+    .card img,
+    .photo img {
+      width: calc(100% + 40px);
+      max-width: none;
+      margin-left: -20px;
+      border-radius: 0;
+    }
+
+    .feature__body { margin-top: 20px; }
+
+    .feature .meta { margin-top: 10px; }
+
+    .feature__title {
+      margin-top: 8px;
+      font-size: 30px;
+    }
+
+    .earlier { margin-top: 44px; }
+
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      margin-top: 14px;
+    }
+
+    .card .meta { margin-top: 14px; }
+
+    .card__title {
+      font-size: 20px;
+      line-height: 1.28;
+    }
+
+    .card:hover .card__title { transform: none; }
+
+    .photo figcaption {
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .entry__body { margin-top: 36px; }
+
+    .entry__title {
+      margin-top: 12px;
+      font-size: 30px;
+    }
+
+    .entry .prose { margin-top: 24px; }
+
+    .gear {
+      margin-top: 44px;
+
+      .contact {
+        div {
+          display: block;
+          min-height: 0;
+          padding: 12px 0;
+        }
+
+        dd {
+          margin-top: 2px;
+          font-size: 18px;
+          line-height: 1.45;
+        }
+      }
+    }
+
+    .gear__heading { font-size: 26px; }
+
+    .pager__link { gap: 16px; }
+
+    .pager__link--newer { justify-content: flex-start; }
+
+    .pager__thumb {
+      flex-basis: 72px;
+      width: 72px;
+      height: 72px;
+    }
+
+    .colophon { margin-top: 56px; }
+
+    .stars { height: 72px; }
+  }
+}

@@ -1,44 +1,71 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Gallery: the newest photo large, the rest in a grid of squares.
+{%- endcomment -%}
+{%- assign photos = site.astrophotography | sort: "date" | reverse -%}
 
-<script>
-  // Add astrophotography class to body for dark theme
-  document.body.classList.add('astrophotography');
-</script>
+<div class="gallery">
 
-<div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
+  <header class="gallery__intro">
+    {%- if page.title -%}
+    <h1 class="gallery__title">{{ page.title | escape }}</h1>
+    {%- endif -%}
+    {{ content }}
+  </header>
+
+  {%- assign latest = photos.first -%}
+  {%- if latest -%}
+  {%- comment -%}
+    Excerpt: the text of the first <p> that has any. Entries open with the
+    photo in its own paragraph, which has none, and headings are never <p>.
+  {%- endcomment -%}
+  {%- assign excerpt = "" -%}
+  {%- assign paragraphs = latest.content | split: "<p>" -%}
+  {%- for paragraph in paragraphs offset: 1 -%}
+    {%- assign text = paragraph | split: "</p>" | first | strip_html | strip -%}
+    {%- if text != "" -%}
+      {%- assign excerpt = text | truncatewords: 45 -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <section class="feature" aria-label="Latest photo">
+    {%- if latest.image -%}
+    <a class="shot" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ latest.image | strip | relative_url }}" alt="">
+    </a>
+    {%- endif -%}
+    <div class="feature__body">
+      <p class="label">Latest</p>
+      <p class="meta">{%- include astro-meta.html photo=latest -%}</p>
+      <h2 class="feature__title"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
+      {%- if excerpt != "" -%}
+      <p class="feature__excerpt">{{ excerpt }}</p>
+      {%- endif -%}
+      <p class="feature__more"><a class="go" href="{{ latest.url | relative_url }}">View the photo <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
   {%- endif -%}
 
-  {{ content }}
-
-  {%- if site.astrophotography.size > 0 -%}
-    <ul class="post-list astro-post-list">
-      {%- for post in site.astrophotography reversed -%}
-      <li class="astro-post-item">
-        {%- if post.image -%}
-        <div class="astro-post-thumbnail">
-          <a href="{{ post.url | relative_url }}">
-            <img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}" />
-          </a>
-        </div>
-        {%- endif -%}
-        <div class="astro-post-content">
-          <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-          <h3>
-            <a class="post-link" href="{{ post.url | relative_url }}">
-              {{ post.title | escape }}
-            </a>
-          </h3>
-          {%- if site.show_excerpts -%}
-            {{ post.excerpt }}
+  {%- if photos.size > 1 -%}
+  <section class="earlier" aria-labelledby="earlier">
+    <h2 id="earlier" class="label">Earlier</h2>
+    <ul class="grid">
+      {%- for photo in photos offset: 1 %}
+      <li>
+        <a class="card" href="{{ photo.url | relative_url }}">
+          {%- if photo.image -%}
+          <img src="{{ photo.image | strip | relative_url }}" alt="" loading="lazy" decoding="async">
           {%- endif -%}
-        </div>
+          <span class="meta">{%- include astro-meta.html photo=photo -%}</span>
+          <span class="card__title">{{ photo.title | escape }}</span>
+        </a>
       </li>
-      {%- endfor -%}
+      {%- endfor %}
     </ul>
+  </section>
   {%- endif -%}
 
 </div>

@@ -1,37 +1,91 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  One photo. The layout shows page.image first, then the title and write-up.
+  Entries conventionally open with the same image, then a rule, then
+  sometimes an h1 repeating the title. When the body opens with a paragraph
+  holding only page.image, that opening is dropped (with a rule and an h1
+  directly after it) so the photo and title appear once.
+  Optional front matter: caption (a line under the photo); image_width and
+  image_height (pixels, reserve space to avoid layout shift); thumb (small
+  image used in the older/newer links, falls back to image).
+{%- endcomment -%}
+{%- assign body = content | strip -%}
+{%- if page.image -%}
+  {%- assign image = page.image | strip -%}
+  {%- assign lead = body | split: "</p>" | first -%}
+  {%- assign lead_text = lead | strip_html | strip -%}
+  {%- if lead_text == "" and lead contains image -%}
+    {%- assign body = body | remove_first: lead | remove_first: "</p>" | strip -%}
+    {%- assign opening = body | slice: 0, 6 -%}
+    {%- if opening == "<hr />" -%}
+      {%- assign body = body | remove_first: "<hr />" | strip -%}
+    {%- endif -%}
+    {%- assign opening = body | slice: 0, 4 -%}
+    {%- if opening == "<h1>" or opening == "<h1 " -%}
+      {%- assign heading = body | split: "</h1>" | first -%}
+      {%- assign body = body | remove_first: heading | remove_first: "</h1>" | strip -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 
-<script>
-  // Add astrophotography class to body for dark theme
-  document.body.classList.add('astrophotography');
-</script>
+<article class="entry h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  {%- if page.image -%}
+  <figure class="photo">
+    <a href="{{ page.image | strip | relative_url }}" aria-label="Open the full-size photo">
+      <img class="u-photo" itemprop="image" src="{{ page.image | strip | relative_url }}" alt="{{ page.title | escape }}"{% if page.image_width and page.image_height %} width="{{ page.image_width }}" height="{{ page.image_height }}"{% endif %}>
+    </a>
+    {%- if page.caption -%}
+    <figcaption class="meta">{{ page.caption | escape }}</figcaption>
+    {%- endif -%}
+  </figure>
+  {%- endif -%}
 
-  <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    <p class="post-meta">
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        {{ page.date | date: date_format }}
-      </time>
-      {%- if page.author -%}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
-      {%- endif -%}</p>
-  </header>
+  <div class="entry__body">
+    <header>
+      <p class="meta">{%- include astro-meta.html photo=page microdata=true -%}</p>
+      <h1 class="entry__title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    </header>
 
-  <div class="post-content e-content" itemprop="articleBody">
-    {{ content }}
+    <div class="prose e-content" itemprop="articleBody">
+      {{ body }}
+    </div>
+
+    {%- if page.gear -%}
+      {%- include astro_gear.html gear_key=page.gear -%}
+    {%- endif -%}
+
+    {%- if page.previous or page.next -%}
+    <nav class="pager" aria-label="More photos">
+      {%- if page.previous -%}
+      <a class="pager__link pager__link--older" href="{{ page.previous.url | relative_url }}">
+        {%- assign thumb = page.previous.thumb | default: page.previous.image -%}
+        {%- if thumb -%}
+        <img class="pager__thumb" src="{{ thumb | strip | relative_url }}" alt="" loading="lazy" decoding="async">
+        {%- endif -%}
+        <span>
+          <span class="meta">&larr; Older</span>
+          <span class="pager__title">{{ page.previous.title | escape }}</span>
+        </span>
+      </a>
+      {%- endif -%}
+      {%- if page.next -%}
+      <a class="pager__link pager__link--newer" href="{{ page.next.url | relative_url }}">
+        <span>
+          <span class="meta">Newer &rarr;</span>
+          <span class="pager__title">{{ page.next.title | escape }}</span>
+        </span>
+        {%- assign thumb = page.next.thumb | default: page.next.image -%}
+        {%- if thumb -%}
+        <img class="pager__thumb" src="{{ thumb | strip | relative_url }}" alt="" loading="lazy" decoding="async">
+        {%- endif -%}
+      </a>
+      {%- endif -%}
+    </nav>
+    {%- endif -%}
   </div>
-
-  {%- if page.gear -%}
-    {%- include astro_gear.html gear_key=page.gear -%}
-  {%- endif -%}
-
-  {%- if site.disqus.shortname -%}
-    {%- include disqus_comments.html -%}
-  {%- endif -%}
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>

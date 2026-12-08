@@ -2,36 +2,18 @@
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
   {%- comment -%}
-    Astrophotography pages keep minima's own header and footer and their
-    separate night-sky styles (see DESIGN.md, Scope). Everything else gets
-    the site theme, scoped under body.theme-pnw in assets/main.scss.
+    Every page uses the site theme (body.theme-pnw in assets/main.scss).
+    Astrophotography pages add body.theme-night, which re-maps the same
+    tokens to the night palette (see DESIGN.md, Astrophotography).
   {%- endcomment -%}
-  {%- assign site_theme = true -%}
+  {%- assign night = false -%}
   {%- if page.collection == "astrophotography" or page.layout == "astrophotography" or page.layout == "astrophotography-page" -%}
-    {%- assign site_theme = false -%}
+    {%- assign night = true -%}
   {%- endif -%}
 
-  {%- include head.html site_theme=site_theme -%}
+  {%- include head.html -%}
 
-  {%- unless site_theme -%}
-
-  <body>
-
-    {%- include header.html -%}
-
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </main>
-
-    {%- include footer.html -%}
-
-  </body>
-
-  {%- else -%}
-
-  <body class="theme-pnw">
+  <body class="theme-pnw{% if night %} theme-night{% endif %}">
 
     {%- include site-header.html -%}
 
@@ -41,10 +23,8 @@
       </div>
     </main>
 
-    {%- include site-footer.html -%}
+    {%- include site-footer.html night=night -%}
 
   </body>
-
-  {%- endunless -%}
 
 </html>

@@ -1,4 +1,8 @@
 <footer class="colophon">
+  {%- comment -%} Param: night (true on astrophotography pages; adds a few stars above the treeline). {%- endcomment -%}
+  {%- if include.night %}
+  <div class="stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  {%- endif %}
   <svg class="treeline" aria-hidden="true" width="100%" height="36" focusable="false">
     <defs>
       <pattern id="treeline-pattern" width="160" height="36" patternUnits="userSpaceOnUse">

@@ -1,7 +1,10 @@
 ---
-title: "Andromeda Galaxy (M31) - First Light After a Hiatus"
+title: "Andromeda Galaxy (M31) – First Light After a Hiatus"
 date: 2026-01-24
 image: /assets/images/M31_20260124_v2.jpg
+image_width: 2984
+image_height: 2984
+thumb: /assets/images/thumbs/M31_20260124_v2.jpg
 categories:
   - astrophotography
   - off-topic

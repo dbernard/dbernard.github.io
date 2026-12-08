@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Applies to every page **except astrophotography** (`_astrophotography/`, `astrophotography.md`, and anything styled under `body.astrophotography`). Those pages have their own separate design. Do not apply this palette to them and do not "fix" their blue night-sky theme to match this document.
-- **Light theme only.** The site has no dark mode. Do not add one, a theme toggle, or `prefers-color-scheme` styles.
+- Applies to every page. The astrophotography pages (`_astrophotography/`, `astrophotography.md`) use the **night theme**, a dark variant described under Astrophotography at the end of this document. Everything else here applies to them too, except where that section says otherwise.
+- **No dark mode.** Apart from the night theme on astrophotography pages, the site is light only. Do not add a site-wide dark mode, a theme toggle, or `prefers-color-scheme` styles.
 - Spacing and layout beyond the Typography section are not specified here. Keep the `minima` defaults unless asked to change them.
 
 ## Intent
@@ -85,7 +85,7 @@ Components use semantic tokens. Do not hardcode hex values or palette variables 
 }
 ```
 
-**Implementing on `minima`.** Styles live in `assets/main.scss`. `minima` 2.5 feeds its Sass variables (`$text-color`, `$background-color`, `$brand-color`, `$grey-color`) through `darken()`/`lighten()`, so they cannot be set to `var(...)` (the build breaks), and setting them to palette hex values would also recolour the astrophotography pages. Those pages keep their own night-sky theme and are out of scope, so the variables stay at minima's defaults. Instead, the site theme is scoped under `body.theme-pnw` and overrides every minima rule it needs (including the off-palette shades minima derives for visited links, code blocks, and table rows) using the tokens.
+**Implementing on `minima`.** Styles live in `assets/main.scss`. `minima` 2.5 feeds its Sass variables (`$text-color`, `$background-color`, `$brand-color`, `$grey-color`) through `darken()`/`lighten()`, so they cannot be set to `var(...)` (the build breaks), so the variables stay at minima's defaults. Instead, the site theme is scoped under `body.theme-pnw` and overrides every minima rule it needs (including the off-palette shades minima derives for visited links, code blocks, and table rows) using the tokens.
 
 ## Typography
 
@@ -135,3 +135,40 @@ For any pairing not listed, verify contrast against the actual component backgro
 - **No decoration for its own sake.** Do not use gradients, glassmorphism or heavy transparency, heavy drop shadows, gratuitous pills or cards, large saturated orange areas, or off-palette decorative colors. Do not add dependencies just for visual effects.
 
 Functional colors such as errors, warnings, and syntax highlighting may go beyond the palette when needed. Keep them muted and warm.
+
+## Astrophotography (night theme)
+
+The astrophotography pages are the same site after dark: the same type, header, hairlines, ember accents, and treeline footer, on a near-black sky. **The photos are the point.** Page chrome stays quiet so that eyes go to the images.
+
+**How it works.** `_layouts/default.html` adds `theme-night` beside `theme-pnw` on `<body>` for these pages. `body.theme-night` re-maps the semantic tokens; components are shared. The night block in `assets/main.scss` adds layout rules only for the gallery, photo page, and footer (stars). It must not hardcode colors; use tokens.
+
+**Night palette.** Four colors used only by the night theme. Do not use them on light pages, and do not add more without explicit approval.
+
+| Name | Hex | Use for |
+|---|---|---|
+| Night | `#0E1417` | Page background. Kept nearly neutral so it does not tint how photos read |
+| Dusk | `#161F23` | Raised surfaces, image placeholders while loading |
+| Ridge | `#27343A` | Borders, dividers |
+| Shadow | `#070B0C` | Treeline silhouette and footer |
+
+**Token mapping.**
+
+| Token | Night value |
+|---|---|
+| `--color-background` / `--color-surface` / `--color-border` | Night / Dusk / Ridge |
+| `--color-text` / `--color-heading`, `--color-brand` | Stone / Limestone |
+| `--color-text-muted` | Fern (it passes for text on Night; it stays decorative-only on light surfaces) |
+| `--color-link` / `--color-link-hover`, `--color-focus` | Copper / Clay, Copper |
+| `--color-accent` / `--color-accent-subtle` | Ember / Iron |
+| `--color-inverse-background` | Shadow |
+
+**Contrast on Night.** Limestone 15.5, Stone 12.5, Copper 8.8, Fern 5.3 (all pass for any text; Fern is 4.8 on Dusk). Ember is 4.5, right at the threshold: keep it to large text and non-text UI, as on light pages.
+
+**Layout.**
+
+- Gallery (`astrophotography-page` layout): the newest photo large beside its title and first paragraph, then earlier photos in a two-column grid. Gallery images are cropped square with `object-fit: cover`.
+- Photo page (`astrophotography` layout): the photo first, at most 720px wide and linked to the full-size file, then the title and write-up in the 680px reading column, the gear list, and older/newer links with thumbnails. An optional `caption` in front matter adds a line under the photo.
+- On phones, photos run edge to edge.
+- No cards, borders, or shadows around photos, and no drop cap. The gallery heading stays small (30px); the photo-page title is 44px (30px on phones).
+
+**Details.** A few static stars sit above the treeline in the footer, and the footer ember pulses (it stops under `prefers-reduced-motion`). The stars do not twinkle: they sit at the bottom of the page, where a one-off animation would finish unseen and a looping one would add motion for no gain. Do not add starfield backgrounds, gradients, or glows behind content.

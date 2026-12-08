@@ -1,0 +1,11 @@
+{%- comment -%}
+  Date and kind for an astrophotography entry. Params: photo (the entry),
+  microdata (pass true only inside the entry's own article). The kind is the
+  entry's categories without the two every entry shares.
+{%- endcomment -%}
+<time{% if include.microdata %} class="dt-published" itemprop="datePublished"{% endif %} datetime="{{ include.photo.date | date_to_xmlschema }}">{{ include.photo.date | date: "%b %-d, %Y" }}</time>
+{%- for category in include.photo.categories -%}
+  {%- unless category == "astrophotography" or category == "off-topic" -%}
+  {{ " " }}&middot; <span class="meta__cat">{{ category | escape }}</span>
+  {%- endunless -%}
+{%- endfor -%}

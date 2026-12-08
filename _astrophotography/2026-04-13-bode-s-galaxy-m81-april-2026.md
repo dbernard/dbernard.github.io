@@ -1,7 +1,10 @@
 ---
-title: "Bode's Galaxy (M81) - April 2026"
+title: "Bode's Galaxy (M81) – April 2026"
 date: 2026-04-13
 image: /assets/images/M81_20260412_2.jpg 
+image_width: 2850
+image_height: 2850
+thumb: /assets/images/thumbs/M81_20260412_2.jpg
 categories:
   - astrophotography
   - off-topic

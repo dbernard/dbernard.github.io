@@ -29,7 +29,7 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 
 - Create posts with `bin/new-post "Post Title" [category ...]`, which writes front matter for `_posts/`.
 - Post front matter: `layout: post`, `title`, `date`, `categories` (YAML list).
-- Astrophotography front matter: `title`, `date`, `image`, `categories`, `gear` (a key in `_data/astro_gear.yml`).
+- Astrophotography front matter: `title`, `date`, `image`, `categories`, `gear` (a key in `_data/astro_gear.yml`). Optional: `caption`, `image_width`/`image_height` (pixels, avoids layout shift), `thumb` (small image, about 256px, for the older/newer links).
 - Licensing: `_posts/` content is CC BY 4.0; `assets/fonts/` is SIL OFL 1.1; everything else is MIT (see `LICENSE.md`).
 
 ## Agent Context Files
