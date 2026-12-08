@@ -20,7 +20,8 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 | `_data/astro_gear.yml` | Gear lists, referenced by an entry's `gear:` key and rendered by `_includes/astro_gear.html`. |
 | `assets/main.scss` | Site styles (imports `minima`, then overrides). |
 | `assets/images/` | Post and astrophotography images. |
-| `*.md` at root | Site pages (`index.md`, `about.md`, `astrophotography.md`, `other-writing.md`). Pages with a `title` appear in the header nav. |
+| `assets/fonts/` | Self-hosted Source Serif 4 (`.woff2`) and its OFL license. |
+| `*.md` at root | Site pages (`index.md`, `about.md`, `astrophotography.md`, `other-writing.md`). The header and footer nav list the pages in `header_pages` (`_config.yml`); add new nav pages there. |
 | `bin/new-post` | Scaffolds a new post. |
 | `_site/` | Build output. Never edit; gitignored. |
 
@@ -29,7 +30,7 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 - Create posts with `bin/new-post "Post Title" [category ...]`, which writes front matter for `_posts/`.
 - Post front matter: `layout: post`, `title`, `date`, `categories` (YAML list).
 - Astrophotography front matter: `title`, `date`, `image`, `categories`, `gear` (a key in `_data/astro_gear.yml`).
-- Licensing: `_posts/` content is CC BY 4.0; everything else is MIT (see `LICENSE.md`).
+- Licensing: `_posts/` content is CC BY 4.0; `assets/fonts/` is SIL OFL 1.1; everything else is MIT (see `LICENSE.md`).
 
 ## Agent Context Files
 

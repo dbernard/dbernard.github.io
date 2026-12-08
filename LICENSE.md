@@ -2,6 +2,10 @@
 
 All files in the `_posts` directory are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+# Fonts
+
+The font files in `assets/fonts` (Source Serif 4, © Adobe) are licensed under the [SIL Open Font License 1.1](assets/fonts/OFL.txt).
+
 # Other files
 
 Files not explicitly mentioned in previous paragraphs are licensed under MIT License.
