@@ -85,7 +85,7 @@ Components use semantic tokens. Do not hardcode hex values or palette variables 
 }
 ```
 
-**Implementing.** The site uses no Jekyll theme (`theme: null` in `_config.yml`); every layout, include, and style is in the repository. Styles live in `assets/main.scss`: a small base that clears browser defaults (margins, the sticky-footer column, image sizing) and sets no colors, then the site theme scoped under `body.theme-pnw`, then the night theme. Components use the tokens directly; there is no Sass color math.
+**Implementing.** The site uses no Jekyll theme (`theme: null` in `_config.yml`); every layout, include, and style is in the repository. Styles live in `assets/main.scss`: a small base that clears browser defaults (margins, the sticky-footer column, image sizing) and sets no colors, then the site theme, which styles every page, then the night theme. Components use the tokens directly; there is no Sass color math.
 
 ## Typography
 
@@ -140,7 +140,7 @@ Functional colors such as errors, warnings, and syntax highlighting may go beyon
 
 The astrophotography pages are the same site after dark: the same type, header, hairlines, ember accents, and treeline footer, on a near-black sky. **The photos are the point.** Page chrome stays quiet so that eyes go to the images.
 
-**How it works.** `_layouts/default.html` adds `theme-night` beside `theme-pnw` on `<body>` for these pages. `body.theme-night` re-maps the semantic tokens; components are shared. The night block in `assets/main.scss` adds layout rules only for the gallery, photo page, and footer (stars). It must not hardcode colors; use tokens.
+**How it works.** `_layouts/default.html` adds `class="theme-night"` to `<body>` for these pages. `body.theme-night` re-maps the semantic tokens; components are shared. The night block in `assets/main.scss` adds layout rules only for the gallery, photo page, and footer (stars). It must not hardcode colors; use tokens.
 
 **Night palette.** Four colors used only by the night theme. Do not use them on light pages, and do not add more without explicit approval.
 

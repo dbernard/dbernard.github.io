@@ -2,9 +2,9 @@
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
   {%- comment -%}
-    Every page uses the site theme (body.theme-pnw in assets/main.scss).
-    Astrophotography pages add body.theme-night, which re-maps the same
-    tokens to the night palette (see DESIGN.md, Astrophotography).
+    Every page uses the site theme (assets/main.scss). Astrophotography
+    pages add body.theme-night, which re-maps the same tokens to the night
+    palette (see DESIGN.md, Astrophotography).
   {%- endcomment -%}
   {%- assign night = false -%}
   {%- if page.collection == "astrophotography" or page.layout == "astrophotography" or page.layout == "astrophotography-page" -%}
@@ -13,7 +13,7 @@
 
   {%- include head.html -%}
 
-  <body class="theme-pnw{% if night %} theme-night{% endif %}">
+  <body{% if night %} class="theme-night"{% endif %}>
 
     {%- include site-header.html -%}
 
