@@ -29,6 +29,7 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 # twitter_username: jekyllrb
 github_username: dbernard
+linkedin_username: dylan-bernard-b29a9b60
 
 # Pages shown in the header and footer nav, in order. Set explicitly because
 # GitHub Pages' jekyll-titles-from-headings gives index.md a title from its h1,

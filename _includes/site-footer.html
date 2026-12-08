@@ -37,6 +37,9 @@
           {%- if site.github_username -%}
           <a href="https://github.com/{{ site.github_username | cgi_escape }}"><span class="only-wide">GitHub: {{ site.github_username | escape }}</span><span class="only-narrow">GitHub</span></a>
           {%- endif -%}
+          {%- if site.linkedin_username -%}
+          <a href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape }}/">LinkedIn</a>
+          {%- endif -%}
           <a href="{{ "/feed.xml" | relative_url }}"><span class="only-wide">Subscribe via RSS</span><span class="only-narrow">RSS</span></a>
         </div>
       </div>

@@ -4,6 +4,9 @@
 {%- endif -%}
 {%- if site.github_username %}
 <div><dt>GitHub</dt><dd><a href="https://github.com/{{ site.github_username | cgi_escape }}">{{ site.github_username | escape }}</a></dd></div>
+{%- endif -%}
+{%- if site.linkedin_username %}
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape }}/">Connect on LinkedIn</a></dd></div>
 {%- endif %}
 <div><dt>RSS</dt><dd><a href="{{ "/feed.xml" | relative_url }}">Subscribe to the feed</a></dd></div>
 </dl>
