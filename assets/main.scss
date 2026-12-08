@@ -114,9 +114,9 @@ figure > img { display: block; }
   --font-mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-@keyframes pnw-draw { from { background-size: 0 1px; } }
-@keyframes pnw-grow { from { width: 0; } }
-@keyframes pnw-glow { 50% { box-shadow: 0 0 0 8px var(--color-text-muted); } }
+@keyframes draw-underline { from { background-size: 0 1px; } }
+@keyframes grow-rule { from { width: 0; } }
+@keyframes pulse-ember { 50% { box-shadow: 0 0 0 8px var(--color-text-muted); } }
 
 body {
   background-color: var(--color-background);
@@ -152,7 +152,7 @@ a {
   &:hover {
     color: var(--color-link-hover);
     text-decoration: none;
-    animation: pnw-draw 0.4s ease-out; /* the underline redraws from the left */
+    animation: draw-underline 0.4s ease-out; /* the underline redraws from the left */
   }
 
   &:focus-visible {
@@ -299,7 +299,7 @@ a {
   height: 1px;
   margin-top: 14px;
   background: var(--color-border);
-  animation: pnw-grow 1s ease-out both;
+  animation: grow-rule 1s ease-out both;
 
   .spark {
     position: absolute;
@@ -856,7 +856,7 @@ a {
 .spark--copper {
   background: var(--color-inverse-link);
   box-shadow: 0 0 0 4px var(--color-text-muted);
-  animation: pnw-glow 2.8s ease-in-out infinite;
+  animation: pulse-ember 2.8s ease-in-out infinite;
 }
 
 /* ---- Phone ---- */
@@ -1330,7 +1330,7 @@ body.theme-night {
 
   .colophon__close { border-top-color: var(--color-border); }
 
-  /* Deliberately Ember (not copper) on night pages; the class name is shared with the PNW rule. */
+  /* Deliberately Ember (not copper) on night pages; the class name is shared with the default rule. */
   .spark--copper {
     background: var(--color-accent);
     box-shadow: 0 0 0 4px var(--color-accent-subtle);
