@@ -34,6 +34,16 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 - Astrophotography front matter: `title`, `date`, `image`, `categories`, `gear` (a key in `_data/astro_gear.yml`). Optional: `caption`, `image_width`/`image_height` (pixels, avoids layout shift), `thumb` (small image, about 256px, for the older/newer links).
 - Licensing: `_posts/` content is CC BY 4.0; `assets/fonts/` is SIL OFL 1.1; `assets/images/dylan.jpg` is © Sophie Serrano Photography, all rights reserved, used with permission; everything else is MIT (see `LICENSE.md`).
 
+## Photos & Image Metadata
+
+Every photo published here is public, embedded metadata included. Before committing any photo, new or changed, in `assets/images/` or anywhere else:
+
+- Inspect its metadata (`exiftool -a -G1 -s <file>`; install with `brew install exiftool`).
+- Propose which personal metadata to remove and wait for approval. Do not strip anything without it. Personal metadata includes GPS/location, names of people (headlines, captions, keywords, face regions), camera and lens serial numbers, original filenames, and edit history.
+- Say what you would keep and why: a photographer's credit and copyright notice, and technical data a post relies on (for example exposure details for astrophotography).
+- Once approved, strip with exiftool, copying back only the kept tags, for example `exiftool -overwrite_original -all= -tagsFromFile @ -ICC_Profile -XMP-dc:Creator -XMP-dc:Rights -EXIF:Copyright <file>`. This leaves the image data untouched. Back up the original outside the repo first, and verify the result.
+- A photo someone else holds copyright to (credited in its metadata or otherwise) is not MIT. Confirm publication rights, then add an exception to `LICENSE.md` and to the Licensing line above.
+
 ## Agent Context Files
 
 `AGENTS.md`, `CLAUDE.md`, and `DESIGN.md` are repository-only files and are excluded from the Jekyll build in `_config.yml`.
@@ -47,3 +57,14 @@ Personal blog and astrophotography site for dylanbernard.com, built with Jekyll 
 `DESIGN.md` is the authoritative source for the website's visual identity, color palette, semantic design tokens, and aesthetic principles.
 
 Before making changes that affect the website's appearance, read and adhere to `DESIGN.md`. Exercise independent design judgment within its established constraints. Do not introduce competing visual conventions or modify the canonical palette without explicit approval.
+
+### Reviewing design changes
+
+For theme and design work, use this loop:
+
+1. Build the site and render the affected pages in headless Chrome at desktop and phone widths, then look at the screenshots.
+2. Fix what's wrong and render again.
+3. Run a local review loop on the uncommitted diff (in Claude Code, the `local-review` skill with the autonomous hand-off). Resolve what it leaves open, then render again, because review fixes can break layout.
+4. Report the results. Commit only when asked, and ask before pushing to `main` unless the request already says to push.
+
+Headless Chrome's `--window-size` can't go below about 500px wide, so phone-width screenshots clip on the right. Don't mistake that for overflow.
